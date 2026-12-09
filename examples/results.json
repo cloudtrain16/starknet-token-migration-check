@@ -1,0 +1,68 @@
+{
+  "faithful": {
+    "status": "match_for_listed_keys",
+    "holder_keys": 3,
+    "allowance_keys": 3,
+    "balances_reconcile_to_supply": true,
+    "differences": [],
+    "supply_before": "300000000",
+    "supply_after": "300000000"
+  },
+  "one_unit_reassigned": {
+    "status": "review",
+    "holder_keys": 3,
+    "allowance_keys": 3,
+    "balances_reconcile_to_supply": true,
+    "differences": [
+      {
+        "view": "balance_of",
+        "key": [
+          "0x11"
+        ],
+        "before": "200000000",
+        "after": "199999999",
+        "delta": "-1"
+      },
+      {
+        "view": "balance_of",
+        "key": [
+          "0x22"
+        ],
+        "before": "100000000",
+        "after": "100000001",
+        "delta": "1"
+      }
+    ],
+    "supply_before": "300000000",
+    "supply_after": "300000000"
+  },
+  "allowance_omitted": {
+    "status": "review",
+    "holder_keys": 3,
+    "allowance_keys": 3,
+    "balances_reconcile_to_supply": true,
+    "differences": [
+      {
+        "view": "allowance",
+        "key": [
+          "0x33",
+          "0x44"
+        ],
+        "before": "340282366920938463463374607431768211473",
+        "after": "0",
+        "delta": "-340282366920938463463374607431768211473"
+      }
+    ],
+    "supply_before": "300000000",
+    "supply_after": "300000000"
+  },
+  "funded_owners_only": {
+    "status": "match_for_listed_keys",
+    "holder_keys": 2,
+    "allowance_keys": 2,
+    "balances_reconcile_to_supply": true,
+    "differences": [],
+    "supply_before": "300000000",
+    "supply_after": "300000000"
+  }
+}

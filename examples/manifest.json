@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "chain_id": "0x4c4f43414c5f46495854555245",
+  "before": {
+    "block_hash": "0xb001",
+    "contract": "0x108dbefd7b427124f7349bccb51a120aadeaf99ce66ee6fac244cec9e403254",
+    "abi": "snake"
+  },
+  "after": {
+    "block_hash": "0xb002",
+    "contract": "0x5965b31b45cb1a6278e3b9487c35ebec2484b1872cddae24dbc759dd78ffb4c",
+    "abi": "camel"
+  },
+  "holders": [
+    "0x11",
+    "0x22",
+    "0x33"
+  ],
+  "allowances": [
+    [
+      "0x11",
+      "0x44"
+    ],
+    [
+      "0x22",
+      "0x44"
+    ],
+    [
+      "0x33",
+      "0x44"
+    ]
+  ]
+}
