@@ -32,7 +32,28 @@ python3 rehearse.py --cairo
 
 The test deploys an OpenZeppelin Contracts for Cairo 4.0.1 ERC-20 locally, mints supply, and calls its public transfer and approval entry points. It captures six emitted events. It reads through the source ABI and initializes three test destinations. Each uses new map names and stores allowance keys in (spender, owner) order internally. The destination exposes the conventional (owner, spender) arguments on its public view. A faithful copy, a one-unit reassignment and an omitted allowance yield 28 raw contract view results across four deployments. [Cairo fixture](cairo/src/rehearsal.cairo) · [Upstream ERC-20 source](https://github.com/OpenZeppelin/cairo-contracts/blob/87e32f3d1269c80970201e086f3362d4b707368e/packages/token/src/erc20/erc20.cairo)
 
-The committed contract view results and event words come from the Cairo VM. The example chain ID, block hashes and JSON-RPC envelopes are local fixtures. The HTTP collector is tested against a loopback server that reorders replies. Live-provider latency, block finality and network-specific behaviour were outside this experiment.
+The contract view results and event words in this rehearsal come from the Cairo VM. The rehearsal's chain ID, block hashes and JSON-RPC envelopes are local fixtures. A separate [mainnet replay](#mainnet-replay) exercises the same collector with a public provider.
+
+## Mainnet replay
+
+At Starknet mainnet block **19,300,000** (`ACCEPTED_ON_L1`), the collector read the ETH token's total supply, the StarkGate ETH bridge's token balance, and the bridge's allowance to the token contract. Two separate requests to PublicNode used the same block hash and returned identical values. The one holder in the manifest accounts for only 10,716,052,457,700,000 of the 17,211,468,138,218,385,479,997 base units of supply. The report therefore returns `review` even though `differences` is empty. This checks same-block repeatability and the coverage warning. The migration scenarios above exercise the before/after differences. [Recorded report](examples/mainnet-19300000/report.json) · [Block](https://voyager.online/block/19300000) · [Token and bridge addresses](https://github.com/starknet-io/starknet-addresses/blob/51b31a7854442e020508f2fc625078f65eb279d8/bridged_tokens/mainnet.json)
+
+Replay the two saved RPC responses offline from the repository root. Exit code `1` is the expected coverage warning.
+
+```sh
+sample=examples/mainnet-19300000
+python3 tokencheck.py compare "$sample/manifest.json" "$sample/before.jsonl" "$sample/after.jsonl"
+```
+
+To repeat both reads against an endpoint serving that historical state, run:
+
+```sh
+export STARKNET_RPC_URL=https://starknet-rpc.publicnode.com
+sample=examples/mainnet-19300000
+python3 tokencheck.py capture "$sample/manifest.json" before > before-mainnet.jsonl
+python3 tokencheck.py capture "$sample/manifest.json" after > after-mainnet.jsonl
+python3 tokencheck.py compare "$sample/manifest.json" before-mainnet.jsonl after-mainnet.jsonl
+```
 
 ## Use it for an application cutover
 

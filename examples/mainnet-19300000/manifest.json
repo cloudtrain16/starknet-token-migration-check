@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "chain_id": "0x534e5f4d41494e",
+  "before": {
+    "block_hash": "0x6e8bad83dbf19665d43f0fc2c7b686eaff0eb51e368390cea04ac82ce680f99",
+    "contract": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+    "abi": "camel"
+  },
+  "after": {
+    "block_hash": "0x6e8bad83dbf19665d43f0fc2c7b686eaff0eb51e368390cea04ac82ce680f99",
+    "contract": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+    "abi": "camel"
+  },
+  "holders": [
+    "0x073314940630fd6dcda0d772d4c972c4e0a9946bef9dabf4ef84eda8ef542b82"
+  ],
+  "allowances": [
+    [
+      "0x073314940630fd6dcda0d772d4c972c4e0a9946bef9dabf4ef84eda8ef542b82",
+      "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "status": "review",
+  "manifest_sha256": "58cd30155f3e89dcad97cb74bc2dd84ed3a0b982f25574864d274e46068aa45c",
+  "chain_id": "0x534e5f4d41494e",
+  "holder_keys": 1,
+  "allowance_keys": 1,
+  "allowance_coverage": "supplied_pairs_only",
+  "balances_reconcile_to_supply": false,
+  "before": {
+    "anchor": {
+      "block_hash": "0x6e8bad83dbf19665d43f0fc2c7b686eaff0eb51e368390cea04ac82ce680f99",
+      "contract": "0x49d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+      "abi": "camel"
+    },
+    "total_supply": "17211468138218385479997",
+    "listed_balance_sum": "10716052457700000",
+    "supply_minus_listed": "17211457422165927779997"
+  },
+  "after": {
+    "anchor": {
+      "block_hash": "0x6e8bad83dbf19665d43f0fc2c7b686eaff0eb51e368390cea04ac82ce680f99",
+      "contract": "0x49d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+      "abi": "camel"
+    },
+    "total_supply": "17211468138218385479997",
+    "listed_balance_sum": "10716052457700000",
+    "supply_minus_listed": "17211457422165927779997"
+  },
+  "differences": []
+}
